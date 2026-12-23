@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Process">
+      <UniqueIdentifier>{1A2B3C4D-0001-4000-8000-000000000001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scheduling">
+      <UniqueIdentifier>{1A2B3C4D-0002-4000-8000-000000000002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Display">
+      <UniqueIdentifier>{1A2B3C4D-0003-4000-8000-000000000003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Files">
+      <UniqueIdentifier>{1A2B3C4D-0004-4000-8000-000000000004}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game">
+      <UniqueIdentifier>{1A2B3C4D-0005-4000-8000-000000000005}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GUI">
+      <UniqueIdentifier>{1A2B3C4D-0006-4000-8000-000000000006}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GUI\Common">
+      <UniqueIdentifier>{1A2B3C4D-0007-4000-8000-000000000007}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GUI\Lab">
+      <UniqueIdentifier>{1A2B3C4D-0008-4000-8000-000000000008}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GUI\Game">
+      <UniqueIdentifier>{1A2B3C4D-0009-4000-8000-000000000009}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tests">
+      <UniqueIdentifier>{1A2B3C4D-0010-4000-8000-000000000010}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{1A2B3C4D-0011-4000-8000-000000000011}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Display\ConsoleInput.cpp">
+      <Filter>Display</Filter>
+    </ClCompile>
+    <ClCompile Include="Display\ResultDisplay.cpp">
+      <Filter>Display</Filter>
+    </ClCompile>
+    <ClCompile Include="Files\ScenarioFile.cpp">
+      <Filter>Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\GhostHuntGame.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Game\MissionCatalog.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Common\GuiCommon.cpp">
+      <Filter>GUI\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Game\GameCanvas.cpp">
+      <Filter>GUI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Game\GameScreenRenderer.cpp">
+      <Filter>GUI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Game\GameWindow.cpp">
+      <Filter>GUI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Game\SoundSystem.cpp">
+      <Filter>GUI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Game\SpriteArt.cpp">
+      <Filter>GUI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Game\WorldRenderer.cpp">
+      <Filter>GUI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Lab\LabCanvas.cpp">
+      <Filter>GUI\Lab</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Lab\LabRenderer.cpp">
+      <Filter>GUI\Lab</Filter>
+    </ClCompile>
+    <ClCompile Include="GUI\Lab\LabWindow.cpp">
+      <Filter>GUI\Lab</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Process\ProcessValidator.cpp">
+      <Filter>Process</Filter>
+    </ClCompile>
+    <ClCompile Include="Process\WorkloadPresets.cpp">
+      <Filter>Process</Filter>
+    </ClCompile>
+    <ClCompile Include="Scheduling\DispatchExplainer.cpp">
+      <Filter>Scheduling</Filter>
+    </ClCompile>
+    <ClCompile Include="Scheduling\FCFSScheduler.cpp">
+      <Filter>Scheduling</Filter>
+    </ClCompile>
+    <ClCompile Include="Scheduling\PriorityScheduler.cpp">
+      <Filter>Scheduling</Filter>
+    </ClCompile>
+    <ClCompile Include="Scheduling\Schedule.cpp">
+      <Filter>Scheduling</Filter>
+    </ClCompile>
+    <ClCompile Include="Scheduling\Scheduler.cpp">
+      <Filter>Scheduling</Filter>
+    </ClCompile>
+    <ClCompile Include="Scheduling\SchedulingManager.cpp">
+      <Filter>Scheduling</Filter>
+    </ClCompile>
+    <ClCompile Include="Scheduling\SJFScheduler.cpp">
+      <Filter>Scheduling</Filter>
+    </ClCompile>
+    <ClCompile Include="Scheduling\SRTFScheduler.cpp">
+      <Filter>Scheduling</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\SelfTest.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Display\ConsoleInput.h">
+      <Filter>Display</Filter>
+    </ClInclude>
+    <ClInclude Include="Display\ResultDisplay.h">
+      <Filter>Display</Filter>
+    </ClInclude>
+    <ClInclude Include="Files\ScenarioFile.h">
+      <Filter>Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\GameTypes.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\GhostHuntGame.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\MissionCatalog.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Common\GuiCommon.h">
+      <Filter>GUI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Common\Win32Gdi.h">
+      <Filter>GUI\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Game\GameCanvas.h">
+      <Filter>GUI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Game\GameScreenRenderer.h">
+      <Filter>GUI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Game\GameTheme.h">
+      <Filter>GUI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Game\GameUiState.h">
+      <Filter>GUI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Game\GameWindow.h">
+      <Filter>GUI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Game\SoundSystem.h">
+      <Filter>GUI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Game\SpriteArt.h">
+      <Filter>GUI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Game\WorldRenderer.h">
+      <Filter>GUI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Lab\LabCanvas.h">
+      <Filter>GUI\Lab</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Lab\LabRenderer.h">
+      <Filter>GUI\Lab</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Lab\LabState.h">
+      <Filter>GUI\Lab</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Lab\LabTheme.h">
+      <Filter>GUI\Lab</Filter>
+    </ClInclude>
+    <ClInclude Include="GUI\Lab\LabWindow.h">
+      <Filter>GUI\Lab</Filter>
+    </ClInclude>
+    <ClInclude Include="Process\Process.h">
+      <Filter>Process</Filter>
+    </ClInclude>
+    <ClInclude Include="Process\ProcessValidator.h">
+      <Filter>Process</Filter>
+    </ClInclude>
+    <ClInclude Include="Process\WorkloadPresets.h">
+      <Filter>Process</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduling\Algorithm.h">
+      <Filter>Scheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduling\DispatchExplainer.h">
+      <Filter>Scheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduling\FCFSScheduler.h">
+      <Filter>Scheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduling\PriorityScheduler.h">
+      <Filter>Scheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduling\Schedule.h">
+      <Filter>Scheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduling\Scheduler.h">
+      <Filter>Scheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduling\SchedulingManager.h">
+      <Filter>Scheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduling\SJFScheduler.h">
+      <Filter>Scheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduling\SRTFScheduler.h">
+      <Filter>Scheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Tests\SelfTest.h">
+      <Filter>Tests</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="CMakeLists.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="build.bat">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="examples\textbook.csv">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="examples\idle-gaps.csv">
+      <Filter>Docs</Filter>
+    </None>
+  </ItemGroup>
+</Project>

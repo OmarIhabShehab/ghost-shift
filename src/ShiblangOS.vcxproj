@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{7B1F3E2A-5C4D-4F6E-9A8B-1C2D3E4F5A6B}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>ShiblangOS</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)obj\$(Configuration)\</IntDir>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>gdiplus.lib;comdlg32.lib;gdi32.lib;user32.lib;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Display\ConsoleInput.cpp" />
+    <ClCompile Include="Display\ResultDisplay.cpp" />
+    <ClCompile Include="Files\ScenarioFile.cpp" />
+    <ClCompile Include="Game\GhostHuntGame.cpp" />
+    <ClCompile Include="Game\MissionCatalog.cpp" />
+    <ClCompile Include="GUI\Common\GuiCommon.cpp" />
+    <ClCompile Include="GUI\Game\GameCanvas.cpp" />
+    <ClCompile Include="GUI\Game\GameScreenRenderer.cpp" />
+    <ClCompile Include="GUI\Game\GameWindow.cpp" />
+    <ClCompile Include="GUI\Game\SoundSystem.cpp" />
+    <ClCompile Include="GUI\Game\SpriteArt.cpp" />
+    <ClCompile Include="GUI\Game\WorldRenderer.cpp" />
+    <ClCompile Include="GUI\Lab\LabCanvas.cpp" />
+    <ClCompile Include="GUI\Lab\LabRenderer.cpp" />
+    <ClCompile Include="GUI\Lab\LabWindow.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Process\ProcessValidator.cpp" />
+    <ClCompile Include="Process\WorkloadPresets.cpp" />
+    <ClCompile Include="Scheduling\DispatchExplainer.cpp" />
+    <ClCompile Include="Scheduling\FCFSScheduler.cpp" />
+    <ClCompile Include="Scheduling\PriorityScheduler.cpp" />
+    <ClCompile Include="Scheduling\Schedule.cpp" />
+    <ClCompile Include="Scheduling\Scheduler.cpp" />
+    <ClCompile Include="Scheduling\SchedulingManager.cpp" />
+    <ClCompile Include="Scheduling\SJFScheduler.cpp" />
+    <ClCompile Include="Scheduling\SRTFScheduler.cpp" />
+    <ClCompile Include="Tests\SelfTest.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Display\ConsoleInput.h" />
+    <ClInclude Include="Display\ResultDisplay.h" />
+    <ClInclude Include="Files\ScenarioFile.h" />
+    <ClInclude Include="Game\GameTypes.h" />
+    <ClInclude Include="Game\GhostHuntGame.h" />
+    <ClInclude Include="Game\MissionCatalog.h" />
+    <ClInclude Include="GUI\Common\GuiCommon.h" />
+    <ClInclude Include="GUI\Common\Win32Gdi.h" />
+    <ClInclude Include="GUI\Game\GameCanvas.h" />
+    <ClInclude Include="GUI\Game\GameScreenRenderer.h" />
+    <ClInclude Include="GUI\Game\GameTheme.h" />
+    <ClInclude Include="GUI\Game\GameUiState.h" />
+    <ClInclude Include="GUI\Game\GameWindow.h" />
+    <ClInclude Include="GUI\Game\SoundSystem.h" />
+    <ClInclude Include="GUI\Game\SpriteArt.h" />
+    <ClInclude Include="GUI\Game\WorldRenderer.h" />
+    <ClInclude Include="GUI\Lab\LabCanvas.h" />
+    <ClInclude Include="GUI\Lab\LabRenderer.h" />
+    <ClInclude Include="GUI\Lab\LabState.h" />
+    <ClInclude Include="GUI\Lab\LabTheme.h" />
+    <ClInclude Include="GUI\Lab\LabWindow.h" />
+    <ClInclude Include="Process\Process.h" />
+    <ClInclude Include="Process\ProcessValidator.h" />
+    <ClInclude Include="Process\WorkloadPresets.h" />
+    <ClInclude Include="Scheduling\Algorithm.h" />
+    <ClInclude Include="Scheduling\DispatchExplainer.h" />
+    <ClInclude Include="Scheduling\FCFSScheduler.h" />
+    <ClInclude Include="Scheduling\PriorityScheduler.h" />
+    <ClInclude Include="Scheduling\Schedule.h" />
+    <ClInclude Include="Scheduling\Scheduler.h" />
+    <ClInclude Include="Scheduling\SchedulingManager.h" />
+    <ClInclude Include="Scheduling\SJFScheduler.h" />
+    <ClInclude Include="Scheduling\SRTFScheduler.h" />
+    <ClInclude Include="Tests\SelfTest.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+    <None Include="CMakeLists.txt" />
+    <None Include="build.bat" />
+    <None Include="examples\textbook.csv" />
+    <None Include="examples\idle-gaps.csv" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
