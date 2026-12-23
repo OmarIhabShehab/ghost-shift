@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Shift: a CPU scheduler you can play</title>
+<meta name="description" content="A haunted hotel run by a CPU scheduler. Play a shift under FCFS, SJF, SRTF or priority scheduling, or step through every decision.">
+<meta property="og:title" content="Ghost Shift: a CPU scheduler you can play">
+<meta property="og:description" content="Every ghost is a process and you are the CPU. Four scheduling policies, five floors.">
+<meta property="og:image" content="https://omarihabshehab.github.io/ghost-shift/poster.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1a19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -36 64 72'%3E%3Cpath d='M-21 23C-25-40 25-40 21 23L13 17 8 29 1 20-7 28-13 18Z' fill='%2391c7a8'/%3E%3Cellipse cx='-7' cy='-4' rx='4' ry='6' fill='%230f1a19'/%3E%3Cellipse cx='8' cy='-4' rx='4' ry='6' fill='%230f1a19'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Ghost Shift</h1>
+    <p>A CPU scheduler you can play. Every ghost is a process, you are the CPU, and the scheduling policy decides which ghost comes next.</p>
+  </div>
+  <nav aria-label="Project links">
+    <a href="https://github.com/OmarIhabShehab/ghost-shift/releases/latest">Windows version</a>
+    <a href="https://github.com/OmarIhabShehab/ghost-shift/blob/main/Report.pdf">Report</a>
+    <a href="https://github.com/OmarIhabShehab/ghost-shift">Source code</a>
+  </nav>
+</header>
+
+<main>
+  <section aria-label="The game">
+    <div class="choices">
+      <fieldset id="floors"><legend>Floor</legend></fieldset>
+      <fieldset id="policies"><legend>Policy</legend></fieldset>
+    </div>
+
+    <div class="board">
+      <div class="shift">
+        <div class="hud">
+          <div class="play-only"><span>Health</span><b id="health">100</b><i class="meter pink"><i id="health-bar"></i></i></div>
+          <div class="play-only"><span>Battery</span><b id="battery">100</b><i class="meter cyan"><i id="battery-bar"></i></i></div>
+          <div class="play-only"><span>Time left</span><b id="left">0:00</b></div>
+          <div><span>Cleared</span><b id="cleared">0 of 6</b></div>
+          <p id="hint" class="watch-only"></p>
+        </div>
+        <div class="stage brass" id="stage">
+          <canvas id="hotel" width="1204" height="610" role="img" aria-label="Six hotel rooms along a corridor. The hunter stands next to the ghost that holds the CPU."></canvas>
+          <p id="notice" role="status" hidden></p>
+          <div id="overlay" hidden>
+            <h2 id="overlay-title"></h2>
+            <p id="overlay-text"></p>
+            <div class="row" id="overlay-buttons"></div>
+          </div>
+        </div>
+        <div class="controls row">
+          <span class="row watch-only">
+            <button class="gold" data-do="play">Play this shift</button>
+            <button data-do="auto" id="auto">Pause</button>
+            <button data-do="back" aria-label="One time unit back">− 1</button>
+            <button data-do="step" aria-label="One time unit forward">+ 1</button>
+          </span>
+          <span class="row play-only">
+            <button data-do="pause" id="pause">Pause</button>
+            <button data-do="retry">Restart</button>
+            <button data-do="watch">Leave the shift</button>
+          </span>
+          <label class="check"><input type="checkbox" id="hard"> Harder: less time, faster curses</label>
+        </div>
+        <p class="keys play-only"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows move, hold <kbd>E</kbd> to capture, <kbd>Space</kbd> dashes, <kbd>Q</kbd> clears nearby curses, <kbd>P</kbd> pauses. Or aim and hold with the mouse.</p>
+        <div id="touch" class="play-only" aria-hidden="true">
+          <div id="pad"><i></i></div>
+          <div class="row"><button data-hold="dash">Dash</button><button data-hold="pulse">Pulse</button><button class="gold" data-hold="fire">Capture</button></div>
+        </div>
+      </div>
+
+      <aside class="desk brass" aria-label="Dispatch desk">
+        <div class="desk-head"><h2 id="policy">SRTF</h2><span>CPU time <b id="clock">0</b></span></div>
+        <p id="running">Running G1</p>
+        <p id="reason"></p>
+        <table id="ready">
+          <thead><tr><th>Ghost</th><th><abbr title="Arrival time">AT</abbr></th><th><abbr title="Burst time">BT</abbr></th><th>Left</th><th><abbr title="Priority, 1 is the most urgent">P</abbr></th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="next"></p>
+        <div class="log"><h3>Event log</h3><ol id="log"></ol></div>
+      </aside>
+    </div>
+
+    <div class="gantt-box">
+      <div class="gantt" id="timeline"></div>
+      <input type="range" id="scrub" min="0" max="20" step="0.05" value="0" aria-label="CPU time">
+    </div>
+    <p class="note">The bar is CPU time, not real time. It moves only while the scheduled ghost is being captured, or while no ghost is ready.</p>
+  </section>
+
+  <section>
+    <h2>Same ghosts, four policies</h2>
+    <div id="compare"></div>
+    <p id="metrics-note"></p>
+    <div class="scroll"><table id="metrics" aria-describedby="metrics-note">
+      <thead><tr><th>Ghost</th><th>Arrival</th><th>Burst</th><th>Priority</th><th>Start</th><th>Completion</th><th>Turnaround</th><th>Waiting</th><th>Response</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Your own ghosts</h2>
+    <p>Change the workload and run it in the hotel. Up to 12 ghosts, whole numbers only.</p>
+    <form id="editor">
+      <div class="scroll"><table>
+        <thead><tr><th>ID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="row"><button type="button" data-do="add">Add a ghost</button><button class="gold">Run this workload</button><span id="problem" role="alert"></span></div>
+    </form>
+  </section>
+
+  <section class="original">
+    <div>
+      <h2>The original</h2>
+      <p>Ghost Shift is a C++17 program for Windows, drawn with GDI+ and built for an operating systems course. It has the same five floors, plus sound, a console menu, and a scheduling lab that reads and writes CSV files.</p>
+      <p>This page is a JavaScript port of its scheduler and game rules. It gives the same results as the C++ program for 436 schedules and 20 complete shifts.</p>
+      <p><a href="https://github.com/OmarIhabShehab/ghost-shift/releases/latest">Download it for Windows</a></p>
+    </div>
+    <video src="demo.mp4" poster="demo-poster.jpg" controls preload="none" aria-label="Demo video of the Windows program, 1 minute 40 seconds"></video>
+  </section>
+</main>
+<footer>Omar Ihab, Mohamed Tamer, Mazen Mohamed and Mahmoud Ahmed. Operating Systems, Zewail City, Fall 2026.</footer>
+</body>
+</html>
