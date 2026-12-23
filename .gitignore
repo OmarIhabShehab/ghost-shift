@@ -1,0 +1,12 @@
+# Build output
+*.exe
+*.o
+*.obj
+*.pdb
+.vs/
+bin/
+obj/
+x64/
+/build/
+src/build/
+src/screenshots/
