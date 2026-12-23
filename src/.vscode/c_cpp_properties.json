@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "name": "MinGW (MSYS2 UCRT64)",
+            "includePath": ["${workspaceFolder}"],
+            "defines": ["UNICODE", "_UNICODE", "NOMINMAX"],
+            "compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64"
+        }
+    ],
+    "version": 4
+}
